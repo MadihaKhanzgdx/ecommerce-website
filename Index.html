@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Classic Closet - All-in-one</title>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.3.3/firebase-auth.js"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 30px rgba(0,0,0,0.12); }
+    /* We won't rely on :hover to open desktop dropdowns anymore (JS handles it). */
+    .cart-count { top: -8px; right: -8px; }
+    /* cart drawer */
+    .cart-drawer { transform: translateX(110%); transition: transform .28s ease; }
+    .cart-drawer.open { transform: translateX(0%); }
+    /* dropdown animation helpers */
+    .dd-hidden { display:none; opacity:0; transform-origin: top; transform: scaleY(0.95); transition:opacity .18s ease, transform .18s ease; }
+    .dd-open   { display:block; opacity:1; transform: scaleY(1); transition:opacity .18s ease, transform .18s ease; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- NAV -->
+  <nav class="bg-white shadow sticky top-0 z-40">
+    <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-3">
+        <i data-feather="shopping-bag" class="text-purple-600"></i>
+        <span class="text-xl font-bold">Classic Closet</span>
+      </a>
+
+      <!-- desktop menu -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#home" class="hover:text-purple-600">Home</a>
+
+        <div class="dropdown relative" data-name="men">
+          <button class="dropdown-btn flex items-center gap-2 hover:text-purple-600 focus:outline-none">
+            Men <i data-feather="chevron-down" class="ml-1"></i>
+          </button>
+          <div class="dropdown-menu dd-hidden absolute left-0 mt-3 bg-white shadow-lg rounded-md py-2 w-64 z-20">
+            <a href="#men-shirts" class="block px-4 py-2 hover:bg-purple-50">Shirts</a>
+            <a href="#men-pants"  class="block px-4 py-2 hover:bg-purple-50">Pants</a>
+            <a href="#men-shoes"  class="block px-4 py-2 hover:bg-purple-50">Shoes</a>
+          </div>
+        </div>
+
+        <div class="dropdown relative" data-name="women">
+          <button class="dropdown-btn flex items-center gap-2 hover:text-purple-600 focus:outline-none">
+            Women <i data-feather="chevron-down" class="ml-1"></i>
+          </button>
+          <div class="dropdown-menu dd-hidden absolute left-0 mt-3 bg-white shadow-lg rounded-md py-2 w-64 z-20">
+            <a href="#women-dresses" class="block px-4 py-2 hover:bg-purple-50">Dresses</a>
+            <a href="#women-tops"   class="block px-4 py-2 hover:bg-purple-50">Tops</a>
+            <a href="#women-accessories" class="block px-4 py-2 hover:bg-purple-50">Accessories</a>
+          </div>
+        </div>
+
+        <div class="dropdown relative" data-name="kids">
+          <button class="dropdown-btn flex items-center gap-2 hover:text-purple-600 focus:outline-none">
+            Kids <i data-feather="chevron-down" class="ml-1"></i>
+          </button>
+          <div class="dropdown-menu dd-hidden absolute left-0 mt-3 bg-white shadow-lg rounded-md py-2 w-64 z-20">
+            <a href="#kids-boys"  class="block px-4 py-2 hover:bg-purple-50">Boys</a>
+            <a href="#kids-girls" class="block px-4 py-2 hover:bg-purple-50">Girls</a>
+            <a href="#kids-baby"  class="block px-4 py-2 hover:bg-purple-50">Baby</a>
+          </div>
+        </div>
+
+        <!-- <a href="#contact" class="hover:text-purple-600">Contact</a> -->
+      </div>
+
+      <!-- right -->
+      <div class="flex items-center gap-4">
+        <div class="relative">
+          <button id="open-cart-btn" class="text-gray-800 hover:text-purple-600 focus:outline-none">
+            <i data-feather="shopping-cart"></i>
+            <span id="cart-count" class="cart-count absolute bg-purple-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+          </button>
+        </div>
+      
+
+        <!-- mobile toggle -->
+        <button id="menu-toggle" class="md:hidden focus:outline-none">
+          <i data-feather="menu"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- mobile menu -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+      <div class="px-4 py-3">
+        <a href="#home" class="block py-2">Home</a>
+
+        <div class="py-2">
+          <button class="w-full flex items-center justify-between" data-target="men-submenu">Men <i data-feather="chevron-down"></i></button>
+          <div id="men-submenu" class="pl-4 hidden">
+            <a href="#men-shirts" class="block py-2">Shirts</a>
+            <a href="#men-pants"  class="block py-2">Pants</a>
+            <a href="#men-shoes"  class="block py-2">Shoes</a>
+          </div>
+        </div>
+
+        <div class="py-2">
+          <button class="w-full flex items-center justify-between" data-target="women-submenu">Women <i data-feather="chevron-down"></i></button>
+          <div id="women-submenu" class="pl-4 hidden">
+            <a href="#women-dresses" class="block py-2">Dresses</a>
+            <a href="#women-tops"   class="block py-2">Tops</a>
+            <a href="#women-accessories" class="block py-2">Accessories</a>
+          </div>
+        </div>
+
+        <div class="py-2">
+          <button class="w-full flex items-center justify-between" data-target="kids-submenu">Kids <i data-feather="chevron-down"></i></button>
+          <div id="kids-submenu" class="pl-4 hidden">
+            <a href="#kids-boys"  class="block py-2">Boys</a>
+            <a href="#kids-girls" class="block py-2">Girls</a>
+            <a href="#kids-baby"  class="block py-2">Baby</a>
+          </div>
+        </div>
+
+        <a href="#contact" class="block py-2">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="home" class="bg-gradient-to-r from-purple-500 to-pink-500 text-white py-20">
+    <div class="container mx-auto px-4 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Discover Your Perfect Style</h1>
+      <p class="text-lg mb-6">Shop the latest trends for Men, Women & Kids</p>
+      <a href="#products" class="bg-white text-purple-600 px-6 py-3 rounded-md font-semibold">Shop Now</a>
+    </div>
+  </header>
+
+  <!-- PRODUCTS NAV ANCHOR (for quick jump) -->
+  <section id="products" class="py-12 container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center mb-8">All Categories</h2>
+    <p class="text-center text-gray-600 mb-8">Click a category in the navbar to jump to its product list.</p>
+  </section>
+
+  <!-- SECTION: Men - Shirts -->
+  <section id="men-shirts" class="py-12 bg-white border-t">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-bold">Men — Shirts</h3>
+        <span class="text-gray-500">Showing many shirts</span>
+      </div>
+      <div id="men-shirts-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- SECTION: Men - Pants -->
+  <section id="men-pants" class="py-12">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-bold">Men — Pants</h3>
+        <span class="text-gray-500">Casual & Formal pants</span>
+      </div>
+      <div id="men-pants-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- SECTION: Men - Shoes -->
+  <section id="men-shoes" class="py-12 bg-white border-t">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-bold">Men — Shoes</h3>
+        <span class="text-gray-500">Sneakers & Formal</span>
+      </div>
+      <div id="men-shoes-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Women -->
+  <section id="women-dresses" class="py-12">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-bold">Women — Dresses</h3>
+        <span class="text-gray-500">Casual & Party Dresses</span>
+      </div>
+      <div id="women-dresses-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <section id="women-tops" class="py-12 bg-white border-t">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-bold">Women — Tops</h3>
+        <span class="text-gray-500">Shirts, blouses & tees</span>
+      </div>
+      <div id="women-tops-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <section id="women-accessories" class="py-12">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-bold">Women — Accessories</h3>
+        <span class="text-gray-500">Bags, jewelry & more</span>
+      </div>
+      <div id="women-accessories-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Kids sections -->
+  <section id="kids-boys" class="py-12 bg-white border-t">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-bold">Kids — Boys</h3>
+        <span class="text-gray-500">Tops, pants & more</span>
+      </div>
+      <div id="kids-boys-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <section id="kids-girls" class="py-12">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-bold">Kids — Girls</h3>
+        <span class="text-gray-500">Cute dresses & tops</span>
+      </div>
+      <div id="kids-girls-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <section id="kids-baby" class="py-12 bg-white border-t">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-2xl font-bold">Kids — Baby</h3>
+        <span class="text-gray-500">Baby onesies & essentials</span>
+      </div>
+      <div id="kids-baby-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section id="newsletter" class="bg-gray-100 py-12">
+    <div class="container mx-auto px-4 text-center">
+      <h4 class="text-xl font-bold mb-4">Subscribe to Our Newsletter</h4>
+      <form id="newsletter-form" class="max-w-md mx-auto flex">
+        <input id="newsletter-email" type="email" placeholder="Your email address" class="flex-grow px-4 py-2 rounded-l-md focus:outline-none" required>
+        <button type="submit" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-r-md">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-gray-800 text-white py-12">
+    <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h5 class="font-bold text-lg">Classic Closet</h5>
+        <p class="text-gray-300 mt-2">Your one-stop destination for the latest fashion trends.</p>
+      </div>
+      <div>
+        <h5 class="font-bold">Shop</h5>
+        <ul class="text-gray-300 mt-2 space-y-1">
+          <li><a href="#men-shirts" class="hover:text-purple-300">Men</a></li>
+          <li><a href="#women-dresses" class="hover:text-purple-300">Women</a></li>
+          <li><a href="#kids-boys" class="hover:text-purple-300">Kids</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5 class="font-bold">Contact</h5>
+        <p class="text-gray-300 mt-2">info@classiccloset.com</p>
+      </div>
+    </div>
+    <div class="text-center text-gray-400 mt-8">&copy; 2025 Classic Closet. All rights reserved.</div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div id="cart-drawer" class="fixed right-0 top-0 h-full w-full max-w-md bg-white shadow-lg cart-drawer z-50">
+    <div class="p-4 border-b flex items-center justify-between">
+      <h4 class="font-bold">Your Cart (<span id="drawer-count">0</span>)</h4>
+      <div class="flex items-center gap-2">
+        <button id="clear-cart" class="text-sm text-red-500 hover:underline">Clear</button>
+        <button id="close-cart" class="text-gray-600 hover:text-black"><i data-feather="x"></i></button>
+      </div>
+    </div>
+    <div id="cart-items" class="p-4 overflow-y-auto" style="max-height:70vh"></div>
+    <div class="p-4 border-t">
+      <div class="flex justify-between items-center mb-4">
+        <span class="font-semibold">Total</span>
+        <span id="cart-total" class="font-bold">$0.00</span>
+      </div>
+      <button id="checkout-btn" class="w-full bg-purple-600 text-white py-2 rounded-md hover:bg-purple-700">Checkout</button>
+    </div>
+  </div>
+
+  <!-- SCRIPTS: products data, render, cart, dropdown fixes -->
+  <script src="script.js" ></script>
+  <script type="module" src="cart.js"></script>
+
+</body>
+</html>

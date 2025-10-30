@@ -1,0 +1,229 @@
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Shopping Cart - Classic Closet</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <i data-feather="shopping-bag" class="text-purple-600"></i>
+                    <span class="text-xl font-bold text-gray-800">Classic Closet</span>
+                </a>
+                
+                <div class="hidden md:flex space-x-6">
+                    <a href="index.html" class="text-gray-800 hover:text-purple-600">Home</a>
+                    <a href="#" class="text-gray-800 hover:text-purple-600">Men</a>
+                    <a href="#" class="text-gray-800 hover:text-purple-600">Women</a>
+                    <a href="#" class="text-gray-800 hover:text-purple-600">Kids</a>
+                    <a href="contact.html" class="text-gray-800 hover:text-purple-600">Contact</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="relative">
+                        <a href="cart.html" class="text-gray-800 hover:text-purple-600">
+                            <i data-feather="shopping-cart"></i>
+                            <span class="cart-count absolute bg-purple-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                        </a>
+                    </div>
+                
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Section -->
+    <section class="container mx-auto px-4 py-12">
+        <h1 class="text-3xl font-bold mb-8">Your Shopping Cart</h1>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="hidden md:grid grid-cols-12 bg-gray-100 p-4 font-semibold">
+                        <div class="col-span-5">Product</div>
+                        <div class="col-span-2 text-center">Price</div>
+                        <div class="col-span-2 text-center">Quantity</div>
+                        <div class="col-span-2 text-center">Total</div>
+                        <div class="col-span-1"></div>
+                    </div>
+                    
+                    <div id="cart-items" class="divide-y divide-gray-200">
+                        <!-- Cart items will be dynamically inserted here -->
+                        <div class="text-center py-8">
+                            <i data-feather="shopping-cart" class="w-12 h-12 mx-auto text-gray-400 mb-4"></i>
+                            <p class="text-gray-500">Your cart is empty</p>
+                            <a href="index.html" class="mt-4 inline-block bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-md">Continue Shopping</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <div class="bg-white rounded-lg shadow-md p-6 sticky top-4">
+                    <h3 class="text-xl font-bold mb-4">Order Summary</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between">
+                            <span>Subtotal</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Shipping</span>
+                            <span>Free</span>
+                        </div>
+                        <div class="flex justify-between border-t border-gray-200 pt-4">
+                            <span class="font-bold">Total</span>
+                            <span class="font-bold" id="total">$0.00</span>
+                        </div>
+                    </div>
+                    <button id="checkout-btn" class="w-full mt-6 bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-md font-semibold disabled:opacity-50" disabled>
+                        Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Classic Closet</h3>
+                    <p class="mb-4">Your one-stop destination for the latest fashion trends.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="hover:text-purple-400"><i data-feather="facebook"></i></a>
+                        <a href="#" class="hover:text-purple-400"><i data-feather="instagram"></i></a>
+                        <a href="#" class="hover:text-purple-400"><i data-feather="twitter"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-purple-400">Men</a></li>
+                        <li><a href="#" class="hover:text-purple-400">Women</a></li>
+                        <li><a href="#" class="hover:text-purple-400">Kids</a></li>
+                        <li><a href="#" class="hover:text-purple-400">New Arrivals</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Help</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-purple-400">FAQs</a></li>
+                        <li><a href="#" class="hover:text-purple-400">Shipping</a></li>
+                        <li><a href="#" class="hover:text-purple-400">Returns</a></li>
+                        <li><a href="#" class="hover:text-purple-400">Size Guide</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Contact</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center"><i data-feather="map-pin" class="mr-2"></i> 123 Fashion Ave, New York</li>
+                        <li class="flex items-center"><i data-feather="phone" class="mr-2"></i> (123) 456-7890</li>
+                        <li class="flex items-center"><i data-feather="mail" class="mr-2"></i> info@classiccloset.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+                <p>&copy; 2023 Classic Closet. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Load cart from localStorage
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        updateCartDisplay();
+        
+        function updateCartDisplay() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const subtotalElement = document.getElementById('subtotal');
+            const totalElement = document.getElementById('total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            
+            // Update cart count in nav
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            document.querySelector('.cart-count').textContent = totalItems;
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="text-center py-8">
+                        <i data-feather="shopping-cart" class="w-12 h-12 mx-auto text-gray-400 mb-4"></i>
+                        <p class="text-gray-500">Your cart is empty</p>
+                        <a href="index.html" class="mt-4 inline-block bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-md">Continue Shopping</a>
+                    </div>
+                `;
+                subtotalElement.textContent = '$0.00';
+                totalElement.textContent = '$0.00';
+                checkoutBtn.disabled = true;
+                return;
+            }
+            
+            // Calculate subtotal
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            subtotalElement.textContent = `$${subtotal.toFixed(2)}`;
+            totalElement.textContent = `$${subtotal.toFixed(2)}`;
+            checkoutBtn.disabled = false;
+            
+            // Generate cart items HTML
+            let cartHTML = '';
+            cart.forEach((item, index) => {
+                cartHTML += `
+                    <div class="grid grid-cols-12 p-4 items-center">
+                        <div class="col-span-5 flex items-center">
+                            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-md mr-4">
+                            <span>${item.name}</span>
+                        </div>
+                        <div class="col-span-2 text-center">$${item.price.toFixed(2)}</div>
+                        <div class="col-span-2 flex justify-center">
+                            <div class="flex items-center border border-gray-300 rounded-md">
+                                <button class="px-2 py-1" onclick="updateQuantity(${index}, -1)">-</button>
+                                <span class="px-2">${item.quantity}</span>
+                                <button class="px-2 py-1" onclick="updateQuantity(${index}, 1)">+</button>
+                            </div>
+                        </div>
+                        <div class="col-span-2 text-center">$${(item.price * item.quantity).toFixed(2)}</div>
+                        <div class="col-span-1 flex justify-center">
+                            <button onclick="removeItem(${index})" class="text-red-500 hover:text-red-700">
+                                <i data-feather="trash-2"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            cartItemsContainer.innerHTML = cartHTML;
+            feather.replace();
+        }
+        
+        function updateQuantity(index, change) {
+            const newQuantity = cart[index].quantity + change;
+            if (newQuantity < 1) {
+                removeItem(index);
+                return;
+            }
+            cart[index].quantity = newQuantity;
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartDisplay();
+        }
+        
+        function removeItem(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartDisplay();
+        }
+        
+        // Checkout button
+        document.getElementById('checkout-btn').addEventListener('click', function() {
+            alert('Checkout functionality would go here!');
+        });
+    </script>
+    <script>feather.replace();</script>
+</body>
+</html>
